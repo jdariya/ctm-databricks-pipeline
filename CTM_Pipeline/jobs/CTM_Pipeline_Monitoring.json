@@ -1,0 +1,45 @@
+{
+  "name": "CTM_Pipeline_Monitoring",
+  "email_notifications": {
+    "on_success": [
+      "data-platform-admin@demo-org.com"
+    ],
+    "on_failure": [
+      "data-platform-admin@demo-org.com"
+    ],
+    "no_alert_for_skipped_runs": false
+  },
+  "webhook_notifications": {},
+  "notification_settings": {
+    "no_alert_for_skipped_runs": false,
+    "no_alert_for_canceled_runs": false
+  },
+  "timeout_seconds": 0,
+  "schedule": {
+    "quartz_cron_expression": "58 0 5 * * ?",
+    "timezone_id": "America/New_York",
+    "pause_status": "UNPAUSED"
+  },
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "pipeline_monitoring-task",
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Workspace/CTM_Pipeline/Pipeline_Monitoring",
+        "source": "WORKSPACE"
+      },
+      "existing_cluster_id": "YOUR_CLUSTER_ID_HERE",
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "webhook_notifications": {}
+    }
+  ],
+  "queue": {
+    "enabled": true
+  },
+  "run_as": {
+    "user_name": "data-platform-admin@demo-org.com"
+  }
+}
+}

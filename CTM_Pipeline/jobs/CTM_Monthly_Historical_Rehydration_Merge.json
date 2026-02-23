@@ -1,0 +1,56 @@
+{
+  "name": "CTM_Monthly_Historical_Rehydration_Merge",
+  "description": "Monthly rehydration job using MERGE operations - safe to re-run",
+  "email_notifications": {
+    "on_success": [
+      "data-platform-admin@demo-org.com"
+    ],
+    "on_failure": [
+      "data-platform-admin@demo-org.com"
+    ],
+    "no_alert_for_skipped_runs": false
+  },
+  "webhook_notifications": {},
+  "notification_settings": {
+    "no_alert_for_skipped_runs": false,
+    "no_alert_for_canceled_runs": false
+  },
+  "timeout_seconds": 0,
+  "schedule": {
+    "quartz_cron_expression": "0 0 6 1 * ?",
+    "timezone_id": "America/New_York",
+    "pause_status": "PAUSED"
+  },
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "monthly_rehydration_task",
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Workspace/CTM_Pipeline/Historical_Load",
+        "base_parameters": {
+          "load_type": "historical",
+          "start_date": "2023-01-01",
+          "end_date": ""
+        },
+        "source": "WORKSPACE"
+      },
+      "existing_cluster_id": "YOUR_CLUSTER_ID_HERE",
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "webhook_notifications": {}
+    }
+  ],
+  "queue": {
+    "enabled": true
+  },
+  "parameters": [
+    {
+      "name": "gap_prevention",
+      "default": "disabled"
+    }
+  ],
+  "run_as": {
+    "user_name": "data-platform-admin@demo-org.com"
+  }
+}
